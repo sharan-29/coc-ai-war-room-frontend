@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Routing is TanStack Router file routes in `src/routes/`; do not add React Router. Why: the stack only supports TanStack Router.
+- All HTTP to the FastAPI backend goes through `src/lib/api/client.ts` + `endpoints.ts`, used via hooks in `src/hooks/use-war-room-api.ts`; components never call `fetch`. Why: one place for the base URL, timeouts and error handling.
+- The backend base URL comes from `VITE_API_BASE_URL` (`src/lib/api/config.ts`), with a browser-only override from Settings. Why: no hardcoded hosts in components.
+- Backend reads use `useQuery` in the browser, not route loaders. Why: the backend runs on the user's machine and is unreachable during server rendering.
+- Backend JSON is read through `src/lib/api/normalize.ts`; a missing field becomes `null` and is shown as not returned, never defaulted. Why: the product must not display invented data.
+- App-wide browser state (API URL override, theme, history, current analysis) lives in `WarRoomProvider`. Why: several pages share it and it must load after hydration.
+- The backend is a separate codebase; backend changes are documented in `docs/BACKEND_INTEGRATION.md`, not implemented here.

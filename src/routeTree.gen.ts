@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgentRoomRouteImport } from './routes/agent-room'
+import { Route as BaseAnalysisRouteImport } from './routes/base-analysis'
+import { Route as GameKnowledgeRouteImport } from './routes/game-knowledge'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SystemStatusRouteImport } from './routes/system-status'
+import { Route as ThreatIntelligenceRouteImport } from './routes/threat-intelligence'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgentRoomRoute = AgentRoomRouteImport.update({
+  id: '/agent-room',
+  path: '/agent-room',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BaseAnalysisRoute = BaseAnalysisRouteImport.update({
+  id: '/base-analysis',
+  path: '/base-analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GameKnowledgeRoute = GameKnowledgeRouteImport.update({
+  id: '/game-knowledge',
+  path: '/game-knowledge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SystemStatusRoute = SystemStatusRouteImport.update({
+  id: '/system-status',
+  path: '/system-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThreatIntelligenceRoute = ThreatIntelligenceRouteImport.update({
+  id: '/threat-intelligence',
+  path: '/threat-intelligence',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agent-room': typeof AgentRoomRoute
+  '/base-analysis': typeof BaseAnalysisRoute
+  '/game-knowledge': typeof GameKnowledgeRoute
+  '/history': typeof HistoryRoute
+  '/settings': typeof SettingsRoute
+  '/system-status': typeof SystemStatusRoute
+  '/threat-intelligence': typeof ThreatIntelligenceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agent-room': typeof AgentRoomRoute
+  '/base-analysis': typeof BaseAnalysisRoute
+  '/game-knowledge': typeof GameKnowledgeRoute
+  '/history': typeof HistoryRoute
+  '/settings': typeof SettingsRoute
+  '/system-status': typeof SystemStatusRoute
+  '/threat-intelligence': typeof ThreatIntelligenceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agent-room': typeof AgentRoomRoute
+  '/base-analysis': typeof BaseAnalysisRoute
+  '/game-knowledge': typeof GameKnowledgeRoute
+  '/history': typeof HistoryRoute
+  '/settings': typeof SettingsRoute
+  '/system-status': typeof SystemStatusRoute
+  '/threat-intelligence': typeof ThreatIntelligenceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agent-room'
+    | '/base-analysis'
+    | '/game-knowledge'
+    | '/history'
+    | '/settings'
+    | '/system-status'
+    | '/threat-intelligence'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agent-room'
+    | '/base-analysis'
+    | '/game-knowledge'
+    | '/history'
+    | '/settings'
+    | '/system-status'
+    | '/threat-intelligence'
+  id:
+    | '__root__'
+    | '/'
+    | '/agent-room'
+    | '/base-analysis'
+    | '/game-knowledge'
+    | '/history'
+    | '/settings'
+    | '/system-status'
+    | '/threat-intelligence'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgentRoomRoute: typeof AgentRoomRoute
+  BaseAnalysisRoute: typeof BaseAnalysisRoute
+  GameKnowledgeRoute: typeof GameKnowledgeRoute
+  HistoryRoute: typeof HistoryRoute
+  SettingsRoute: typeof SettingsRoute
+  SystemStatusRoute: typeof SystemStatusRoute
+  ThreatIntelligenceRoute: typeof ThreatIntelligenceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agent-room': {
+      id: '/agent-room'
+      path: '/agent-room'
+      fullPath: '/agent-room'
+      preLoaderRoute: typeof AgentRoomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/base-analysis': {
+      id: '/base-analysis'
+      path: '/base-analysis'
+      fullPath: '/base-analysis'
+      preLoaderRoute: typeof BaseAnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/game-knowledge': {
+      id: '/game-knowledge'
+      path: '/game-knowledge'
+      fullPath: '/game-knowledge'
+      preLoaderRoute: typeof GameKnowledgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/system-status': {
+      id: '/system-status'
+      path: '/system-status'
+      fullPath: '/system-status'
+      preLoaderRoute: typeof SystemStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/threat-intelligence': {
+      id: '/threat-intelligence'
+      path: '/threat-intelligence'
+      fullPath: '/threat-intelligence'
+      preLoaderRoute: typeof ThreatIntelligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgentRoomRoute: AgentRoomRoute,
+  BaseAnalysisRoute: BaseAnalysisRoute,
+  GameKnowledgeRoute: GameKnowledgeRoute,
+  HistoryRoute: HistoryRoute,
+  SettingsRoute: SettingsRoute,
+  SystemStatusRoute: SystemStatusRoute,
+  ThreatIntelligenceRoute: ThreatIntelligenceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
